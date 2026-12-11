@@ -1,26 +1,41 @@
-# [ĐIỀN M2: tên dự án]
+# Đánh giá hồi quy logistic trong phân loại đái tháo đường: ảnh hưởng của ngưỡng, trọng số lớp và thành phần tập kiểm tra
 
-Mẫu dự án học phần **Thống kê Y sinh và Khoa học Dữ liệu (BSDS)**.
+Dự án học phần Thống kê Y sinh và Khoa học Dữ liệu (BSDS) – Nhóm 15 (Trường Điện – Điện tử, Đại học Bách khoa Hà Nội).
 
-> ### Mới bắt đầu? Đọc [QUICKSTART.md](QUICKSTART.md)
-> Việc theo từng mốc: [M1](docs/milestones/M1.md) · [M2](docs/milestones/M2.md) · [M3](docs/milestones/M3.md) · [M4](docs/milestones/M4.md) | [Lỗi thường gặp](docs/FAQ.md) | [Dự án ví dụ](https://github.com/fossbk-spec/bsds-project-template/tree/example)
->
-> Tạo repo nhóm bằng **Use this template**, đặt tên `bsds-<mã lớp>-nhom<hai chữ số>`, chọn **Private**, mời bạn cùng nhóm và giảng viên (`fossbk-spec`). Đến hạn, giảng viên lấy phiên bản trên `main`. **Không đưa dữ liệu bệnh nhân, thông tin cá nhân, dữ liệu có thoả thuận truy cập hoặc khoá bí mật lên GitHub.**
-> Sau khi tạo repo nhóm, xoá khối này và thay tiêu đề.
+* **Thành viên:** Trần Hương Giang (202414497) – Vũ Thị Mỹ (202414548)
+* **Giảng viên hướng dẫn:** TS. Trần Anh Vũ – TS. Hoàng Quang Huy
+
+---
 
 ## 1. Mục tiêu dự án
-[ĐIỀN M2: bài toán y sinh và câu hỏi nghiên cứu chính]
+Nghiên cứu khảo sát hiệu năng của mô hình hồi quy logistic nhị phân trong bài toán phân loại nguy cơ đái tháo đường trên dữ liệu sức khỏe mất cân bằng, tập trung trả lời ba câu hỏi nghiên cứu chính:
+1. **Ảnh hưởng của ngưỡng phân loại:** Việc dịch chuyển ngưỡng quyết định (`t = 0,50`, `t = 0,49`, `t = 0,14`) làm thay đổi sự đánh đổi giữa độ chính xác dương tính (Precision), độ nhạy (Recall) và số lượng ca bỏ sót (FN) / cảnh báo sai (FP) như thế nào?
+2. **Ảnh hưởng của cân trọng số lớp (`class_weight="balanced"`):** Việc thay đổi hàm mất mát trong huấn luyện tác động ra sao đến khả năng phát hiện lớp thiểu số và chất lượng hiệu chuẩn xác suất (Brier score, Log Loss, đường cong hiệu chuẩn)?
+3. **Ảnh hưởng của thành phần tập kiểm tra:** Các chỉ số đánh giá (đặc biệt là Precision) biến đổi như thế nào khi đánh giá cùng tập dự đoán trên tập kiểm tra đầy đủ (tỷ lệ dương tính `8,82%`) so với tập con kiểm tra cân bằng `1:1` (`50%`)?
 
 ## 2. Mô tả dữ liệu
-[ĐIỀN M2: nguồn gốc, cỡ mẫu, biến chính, giấy phép]
+* **Nguồn gốc:** Bộ dữ liệu công khai *Diabetes Prediction Dataset* do tác giả Mustafa chia sẻ trên Kaggle (`https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset`), lưu tại `data/raw/diabetes_prediction_dataset.csv`.
+* **Cỡ mẫu & Làm sạch:** Dữ liệu gốc gồm `100.000` quan sát và `9` thuộc tính (`8` biến đầu vào, `1` biến mục tiêu `diabetes`), không có giá trị khuyết/NaN. Sau khi loại bỏ `3.854` bản ghi trùng lặp hoàn toàn, dữ liệu phân tích còn `96.146` quan sát (`87.664` mẫu âm tính `0` và `8.482` mẫu dương tính `1`, tỷ lệ dương tính `8,82%`).
+* **Biến chính:**
+  * *Nhân khẩu học:* `gender` (Female, Male, Other), `age` (tuổi, 0,08–80).
+  * *Bệnh nền:* `hypertension` (tăng huyết áp, 0/1), `heart_disease` (bệnh tim, 0/1).
+  * *Lối sống:* `smoking_history` (6 mức: `No Info`, `never`, `former`, `current`, `not current`, `ever`).
+  * *Chỉ số xét nghiệm & nhân trắc:* `bmi`, `HbA1c_level`, `blood_glucose_level`.
+  * *Biến mục tiêu:* `diabetes` (`0`: không có nhãn đái tháo đường, `1`: có nhãn đái tháo đường).
+* **Giấy phép & Quyền riêng tư:** Dữ liệu thứ cấp công khai trên Kaggle (CC0 / Public Domain), đã ẩn danh hoàn toàn và không chứa thông tin định danh cá nhân (PII/PHI).
 
 ## 3. Quy trình làm việc
-Dữ liệu thô → `notebooks/01_cleaning` → `02_eda` → `03_inference` → `reports/`.
+Dữ liệu thô (`data/raw/`) → xử lý & phân tích tại `notebooks/PPTK_Diabetes.ipynb` → xuất bảng biểu & hình ảnh → tổng hợp báo cáo tại `reports/`.
 
-[ĐIỀN M3: mô tả các bước riêng của nhóm]
+Các bước triển khai cụ thể của nhóm:
+1. **Làm sạch dữ liệu:** Loại bỏ `3.854` dòng trùng lặp hoàn toàn trên 9 cột (`100.000` → `96.146` quan sát). Giữ `"No Info"` ở cột `smoking_history` như một mức phân loại riêng.
+2. **Chia tập phân tầng (`random_state = 42`):** Chia dữ liệu sau làm sạch theo tỷ lệ `70:15:15` thành tập **Huấn luyện (`67.302`)**, **Xác thực (`14.422`)** và **Kiểm tra đầy đủ (`14.422`)**. Từ tập Kiểm tra đầy đủ, tạo thêm tập con **Kiểm tra cân bằng `1:1` (`2.544`)** gồm toàn bộ `1.272` ca dương tính và `1.272` ca âm tính lấy mẫu ngẫu nhiên không hoàn lại.
+3. **Tiền xử lý chống rò rỉ dữ liệu:** Khớp `StandardScaler` (cho 4 biến liên tục) và `OneHotEncoder` (cho 2 biến phân loại) **chỉ trên tập Huấn luyện**, sau đó áp dụng biến đổi cho tập Xác thực và Kiểm tra.
+4. **Huấn luyện & Lựa chọn ngưỡng:** Huấn luyện mô hình `LogisticRegression` (phạt L2, `C=1`, `solver=lbfgs`) ở hai cấu hình (`class_weight=None` và `class_weight="balanced"`), đối chiếu với mô hình tham chiếu `RandomForestClassifier`. Quét `99` ngưỡng (`0,01`–`0,99`) trên tập Xác thực để chốt ngưỡng tối đa F1 (`t = 0,49`) và ngưỡng cao nhất đạt `Recall >= 80%` (`t = 0,14`).
+5. **Đánh giá & Suy diễn thống kê:** Đánh giá đồng thời trên tập Kiểm tra đầy đủ và tập Kiểm tra cân bằng `1:1`; đánh giá hiệu chuẩn xác suất (Brier score, Log Loss, Calibration curve); ước lượng khoảng tin cậy `95%` bằng Bootstrap phân tầng `500` lần và phân tích tỷ số odds (Odds Ratio) bằng `statsmodels`.
 
 ## 4. Cài đặt và thực thi
-Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces). Chạy được trên Windows, macOS, Linux.
+Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces / Google Colab). Chạy được trên Windows, macOS, Linux.
 
 ```bash
 python run.py setup       # cài đặt, chạy một lần
@@ -28,32 +43,3 @@ python run.py data        # lấy hoặc sinh dữ liệu
 python run.py analysis    # chạy notebook theo thứ tự
 python run.py check       # kiểm tra theo mốc trong project.yml; thêm M1..M4 để chọn mốc
 python run.py report      # sinh báo cáo tiến độ
-```
-
-Kết quả mỗi mục kiểm tra là `ĐẠT`, `LỖI` hoặc `CHƯA KIỂM TRA`.
-
-## 5. Giới hạn của nghiên cứu
-[ĐIỀN M4: cỡ mẫu, sai lệch dữ liệu, phạm vi áp dụng]
-
----
-
-## Lộ trình nộp
-
-| Mốc | Tuần | Biểu mẫu và sản phẩm |
-|---|---|---|
-| M1 | 4 | `01` bản ý tưởng |
-| M2 | 8 | `01`, `02`, `03`, `05`, kế hoạch `04`, sàng lọc đạo đức `07` phần A |
-| M3 | 12 | Cập nhật `04`, `05`; nháp `06` |
-| M4 | 15 | `06`, `07` đầy đủ, `08`, khai báo AI, sổ tuyên bố |
-
-Trường cần điền có dạng `[ĐIỀN Mx: ...]`, trong đó `Mx` là mốc phải hoàn thành. Mục không áp dụng ghi `Không áp dụng — <lý do>`.
-
-Xem [CONTRIBUTING.md](CONTRIBUTING.md), [rubric](docs/RUBRIC.md) và [checklist nộp bài](docs/SUBMISSION_CHECKLIST.md).
-
-## Chuyển dự án thành case study
-Điền `reports/case_study/`, rồi chạy `python run.py export`. Script từ chối nếu thiếu: đồng ý công bố của mọi thành viên; dữ liệu được phép phân phối lại; `python run.py check M4` đạt toàn bộ; giảng viên duyệt. Dự án không bắt buộc trở thành case study.
-
-Mã ghi hình và kết quả phải lấy đường dẫn từ `src/paths.py` (`FIGURES`, `REPORT`) để chạy được trong gói đã xuất.
-
-## Giấy phép
-Mã nguồn của mẫu: MIT (`LICENSE`). Biểu mẫu và tài liệu: CC BY 4.0 (`LICENSE-docs`). Chi tiết: [LICENSE_NOTES.md](LICENSE_NOTES.md).
