@@ -39,3 +39,6 @@
   * Tập Kiểm tra đầy đủ (`15%`): **`14.422`** quan sát (`1.272` dương tính – `8,82%`).
   * Tập con Kiểm tra cân bằng `1:1`: **`2.544`** quan sát (`1.272` dương tính + `1.272` âm tính lấy mẫu ngẫu nhiên không hoàn lại từ tập Kiểm tra đầy đủ).
 * **Nguyên tắc tiền xử lý:** Toàn bộ tham số chuẩn hóa (`StandardScaler`) và mã hóa (`OneHotEncoder`) chỉ được khớp (`fit`) trên tập Huấn luyện `67.302` mẫu, tuyệt đối không dùng thông tin từ tập Xác thực hay tập Kiểm tra.
+
+
+
