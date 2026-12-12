@@ -1,1 +1,13 @@
 claim_id,claim,evidence_path,effect_or_ci_or_level,p_value,author,reviewer
+C01,"Sau khi loại bỏ 3854 bản ghi trùng lặp, dữ liệu còn 96146 quan sát.",notebooks/PPTK_Diabetes.ipynb#section-2,"100000 -> 96146 quan sát",NA,TV2,TV1
+C02,"Bộ dữ liệu sau làm sạch mất cân bằng giữa hai lớp.",notebooks/PPTK_Diabetes.ipynb#section-2,"87664 mẫu âm tính; 8482 mẫu dương tính (8.82%)",NA,TV2,TV1
+C03,"Mô hình Logistic Regression tại ngưỡng 0.50 đạt Accuracy cao nhưng còn bỏ sót nhiều trường hợp dương tính.",notebooks/PPTK_Diabetes.ipynb#section-8,"Accuracy=96.09%; Recall=66.04%; FN=432",NA,TV1,TV2
+C04,"Giảm ngưỡng phân loại từ 0.50 xuống 0.14 giúp tăng Recall trên tập kiểm tra đầy đủ.",notebooks/PPTK_Diabetes.ipynb#section-8,"Recall=66.04% -> 83.18%; tăng 17.14 điểm phần trăm",NA,TV1,TV2
+C05,"Giảm ngưỡng phân loại giúp hạn chế bỏ sót nhưng làm tăng cảnh báo sai.",notebooks/PPTK_Diabetes.ipynb#section-8,"FN=432 -> 214; FP=132 -> 963; Precision=86.42% -> 52.35%",NA,TV1,TV2
+C06,"Cân bằng trọng số lớp làm tăng Recall tại ngưỡng 0.50.",notebooks/PPTK_Diabetes.ipynb#section-8,"Recall=66.04% -> 88.60%; Precision=86.42% -> 43.25%",NA,TV1,TV2
+C07,"Mô hình gốc và mô hình cân bằng trọng số có khả năng phân biệt tương đương về mặt mô tả.",notebooks/PPTK_Diabetes.ipynb#section-8,"ROC-AUC=0.9636 và 0.9639; chưa kiểm định sự khác biệt",NA,TV1,TV2
+C08,"Cân bằng trọng số lớp làm giảm chất lượng xác suất dự đoán trên tập kiểm tra đầy đủ.",notebooks/PPTK_Diabetes.ipynb#section-8,"Brier Score=0.0312 -> 0.0784; Log Loss=0.1120 -> 0.2469",NA,TV1,TV2
+C09,"Đánh giá trên tập kiểm tra cân bằng 1:1 làm tăng Precision tại ngưỡng 0.14 mà không làm thay đổi mô hình.",notebooks/PPTK_Diabetes.ipynb#section-12,"Precision=52.35% -> 92.40%",NA,TV1,TV2
+C10,"Recall không đổi trên tập kiểm tra cân bằng do giữ nguyên toàn bộ mẫu dương tính.",notebooks/PPTK_Diabetes.ipynb#section-12,"Recall=83.18%; TP=1058; FN=214 trên cả hai tập",NA,TV1,TV2
+C11,"Ngưỡng 0.14 là ngưỡng lớn nhất thỏa mãn Recall tối thiểu 80% trên tập xác thực trong lưới ngưỡng khảo sát.",notebooks/PPTK_Diabetes.ipynb#section-7,"Threshold=0.14; Recall validation=80.83%",NA,TV1,TV2
+C12,"Recall của mô hình tại ngưỡng 0.14 được ước lượng bằng Bootstrap phân tầng 500 lần.",notebooks/PPTK_Diabetes.ipynb#section-11,"Recall=83.18%; KTC 95%=[80.93%;85.06%]",NA,TV1,TV2
