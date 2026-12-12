@@ -1,7 +1,7 @@
 # 06. Đánh giá và so sánh hiệu năng mô hình
 
 **Tên dự án:** Đánh giá hồi quy logistic trong phân loại đái tháo đường: ảnh hưởng của ngưỡng, trọng số lớp và thành phần tập kiểm tra  
-**Nhóm thực hiện:** Nhóm 15 – Trần Hương Giang (202414497), Vũ Thị Mỹ (202414548)
+**Nhóm thực hiện:** Nhóm 15 – Trần Hương Giang (TV1), Vũ Thị Mỹ (TV2)
 
 ---
 
@@ -15,6 +15,17 @@ Train 67.302; validation 14.422; test đầy đủ 14.422 (13.150 âm, 1.272 dư
 | 0,14 | 50,76 | 80,83 | 62,36 | 92,41 |
 
 Ngưỡng 0,49 tối đa F1 trên validation; 0,14 là ngưỡng lớn nhất trong lưới khảo sát đạt Recall >= 80%. Mức này không phải ngưỡng lâm sàng đã được xác thực.
+
+### Đối chiếu bốn cấu hình trên validation
+
+| Mô hình (ngưỡng 0,50) | Accuracy (%) | Precision (%) | Recall (%) | F1 (%) | Specificity (%) | ROC-AUC | AP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 95,62 | 85,89 | 60,25 | 70,82 | 99,04 | 0,9557 | 0,7969 |
+| Logistic Regression Balanced | 88,02 | 41,52 | 87,51 | 56,32 | 88,07 | 0,9559 | 0,7972 |
+| Random Forest | 96,70 | 94,23 | 66,69 | 78,10 | 99,60 | 0,9546 | 0,8418 |
+| Random Forest Balanced | 96,68 | 93,53 | 67,01 | 78,08 | 99,55 | 0,9579 | 0,8441 |
+
+Bảng đối chiếu trên validation (14.422 quan sát) được tái thực thi từ các ô mã đọc dữ liệu, làm sạch, chia tập, huấn luyện và so sánh bốn mô hình của notebook trên bản CSV gốc ngày 12/12/2026 (Python 3.13.5, scikit-learn 1.8.0). Random Forest gốc có TN = 13.097, FP = 52, FN = 424, TP = 849; Accuracy 96,70% và Specificity 99,60%. Đây là kết quả validation, không phải test. Logistic được giữ làm mô hình chính để nghiên cứu ngưỡng, trọng số, thành phần test và diễn giải OR; không khẳng định ưu thế dự đoán so với Random Forest.
 
 ## 2. Hiệu năng phân loại trên hai tập kiểm tra
 Gốc = logistic không cân trọng số; CW = logistic `class_weight="balanced"`. Các chỉ số dưới đây là tỷ lệ phần trăm; TN/FP/FN/TP là số quan sát.
@@ -111,7 +122,7 @@ Mở rộng KTC cho mọi chỉ số chính của hai mô hình logistic trên h
 | HbA1c (+1 SD) | 12,3292 | 11,2663–13,4924 |
 | Glucose (+1 SD) | 3,9552 | 3,7747–4,1444 |
 
-Kết quả từ mô hình statsmodels không phạt trên train, theo bản thảo; biến liên tục được chuẩn hóa. OR là tỷ số odds có điều kiện, không phải tỷ số xác suất hoặc tác động nhân quả. Cảnh báo quasi-separation làm hạn chế suy diễn. Random Forest chỉ được khảo sát trên validation trong notebook; không báo cáo kết quả test RF chưa có bằng chứng.
+Kết quả từ mô hình statsmodels không phạt trên train, theo bản thảo; biến liên tục được chuẩn hóa. OR là tỷ số odds có điều kiện, không phải tỷ số xác suất hoặc tác động nhân quả. Cảnh báo quasi-separation làm hạn chế suy diễn. Random Forest chỉ được khảo sát trên validation; kết quả xem ở mục 1. Không báo cáo kết quả test RF chưa có bằng chứng.
 
 ## 7. Rủi ro và giới hạn
 FN có thể khiến trường hợp cần đánh giá tiếp bị bỏ sót; FP có thể dẫn đến lo lắng, xét nghiệm bổ sung hoặc tăng tải nguồn lực nếu ứng dụng thực tế. Các con số ở đây chỉ là lỗi phân loại nhãn trong dữ liệu, không phải số bệnh nhân được cứu hoặc bị chẩn đoán sai trong thực tế. Chưa có thẩm định ngoài, đánh giá công bằng theo nhóm, phân tích lợi ích ròng hoặc quy trình xác định ngưỡng lâm sàng. Nhãn không xác định thời điểm khởi phát; HbA1c và glucose có thể liên quan trực tiếp tới cách tạo nhãn. Chưa khẳng định khả năng dự báo ca mới, tính nhân quả hoặc thay thế bác sĩ.

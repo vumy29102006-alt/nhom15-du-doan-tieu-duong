@@ -1,7 +1,7 @@
 # 05. Kế hoạch phân tích thống kê (SAP)
 
 **Tên dự án:** Đánh giá hồi quy logistic trong phân loại đái tháo đường: ảnh hưởng của ngưỡng, trọng số lớp và thành phần tập kiểm tra  
-**Nhóm thực hiện:** Nhóm 15 – Trần Hương Giang (202414497), Vũ Thị Mỹ (202414548)
+**Nhóm thực hiện:** Nhóm 15 – Trần Hương Giang (TV1), Vũ Thị Mỹ (TV2)
 
 ---
 
@@ -24,7 +24,7 @@ Sau làm sạch, 96.146 quan sát được chia phân tầng 70:15:15 (seed 42):
 ## 3. Phương pháp và giả định
 - Logistic gốc: `LogisticRegression`, phạt L2, `C=1`, `solver="lbfgs"`, `max_iter=1000`, `tol=0.0001`, `random_state=42`, `class_weight=None`.
 - Logistic cân trọng số (CW): cùng cấu hình, thay `class_weight="balanced"`; không tạo mẫu mới hay loại mẫu huấn luyện.
-- Đối chiếu thăm dò trên validation: Random Forest 200 cây, có và không cân trọng số (seed 42). Không đưa kết quả RF vào bảng kết quả test chính khi chưa có bằng chứng tương ứng.
+- Đối chiếu thăm dò bốn cấu hình trên validation tại ngưỡng 0,50: logistic gốc, logistic CW, Random Forest gốc và Random Forest CW. Random Forest sử dụng `n_estimators=200`, `max_depth=None`, `min_samples_split=2`, `min_samples_leaf=1`, `random_state=42`, `n_jobs=-1`; hai cấu hình khác nhau ở `class_weight=None` và `class_weight="balanced"`. Cả bốn dùng cùng tập train và tiền xử lý. Không đưa kết quả RF vào bảng test chính.
 - Đối chứng xác suất hằng bằng tỷ lệ dương tính train và đối chứng luôn dự đoán nhãn 0.
 - Hồi quy logistic suy diễn riêng: `statsmodels.formula.api.logit`, không phạt, trên train; chuẩn hóa bốn biến liên tục, mã hóa biến giả, nhóm tham chiếu Female và No Info. OR = exp(beta); KTC 95% và p-value từ mô hình. OR liên tục tương ứng tăng 1 SD, không phải tăng 1 đơn vị gốc.
 
