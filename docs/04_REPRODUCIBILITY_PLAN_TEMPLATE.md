@@ -37,3 +37,6 @@
 2. Đảm bảo tệp `diabetes_prediction_dataset.csv` nằm tại `data/raw/diabetes_prediction_dataset.csv`.
 3. Mở `notebooks/PPTK_Diabetes.ipynb` và chạy tuần tự tất cả các ô mã từ trên xuống dưới (*Restart & Run All*).
 4. Kiểm tra các bảng số liệu và biểu đồ được sinh tự động trong thư mục `output/` khớp với các giá trị báo cáo trong `docs/06_MODEL_EVALUATION_TEMPLATE.md` và `claims/CLAIM_REGISTER.md`.
+
+
+
