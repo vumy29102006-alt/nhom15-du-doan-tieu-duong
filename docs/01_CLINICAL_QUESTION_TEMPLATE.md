@@ -30,3 +30,4 @@
 ## 4. Ý nghĩa ứng dụng
 * Cung cấp bằng chứng định lượng rõ ràng giúp phân biệt rạch ròi giữa **cải thiện mô hình** với **thay đổi ngưỡng quyết định** và **hiệu ứng tỷ lệ hiện mắc của tập đánh giá**.
 * Hỗ trợ lựa chọn chiến lược báo cáo và hiệu chuẩn xác suất minh bạch khi xây dựng công cụ hỗ trợ sàng lọc nguy cơ đái tháo đường ban đầu.
+
