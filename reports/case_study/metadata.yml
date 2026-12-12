@@ -1,10 +1,20 @@
-slug: ""                 # chữ thường, số, gạch dưới
-chapter: 0               # 1-13
-title: ""
+slug: "diabetes_logistic_regression"
+chapter: 0
+title: "Đánh giá hồi quy Logistic trên dữ liệu đái tháo đường mất cân bằng"
 clo: []
-methods: []
-difficulty: ""           # cơ bản | trung bình | nâng cao
-duration_minutes: 0
-approval:                # giảng viên điền sau khi duyệt
+methods:
+  - "Logistic Regression"
+  - "Stratified Split"
+  - "Decision Threshold"
+  - "Class Weight"
+  - "Confusion Matrix"
+  - "ROC-AUC"
+  - "Average Precision"
+  - "Calibration"
+  - "Stratified Bootstrap"
+  - "Odds Ratio"
+difficulty: "nâng cao"
+duration_minutes: 90
+approval:
   instructor: ""
   date: ""
