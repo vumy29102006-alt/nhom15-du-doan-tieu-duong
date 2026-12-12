@@ -25,3 +25,6 @@
    * *Giới hạn phạm vi sử dụng:* Sản phẩm chỉ phục vụ mục đích học tập và minh họa phương pháp luận thống kê y sinh; tuyệt đối không sử dụng làm công cụ chẩn đoán hoặc thay thế quyết định của bác sĩ lâm sàng.
 3. **Tính minh bạch & Tái lập:**
    * Toàn bộ mã nguồn, quy trình chia tập, hạt giống ngẫu nhiên (`random_state=42`), khai báo sử dụng AI và các giới hạn nghiên cứu đều được công khai đầy đủ trên kho lưu trữ của nhóm.
+
+
+
