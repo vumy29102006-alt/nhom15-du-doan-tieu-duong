@@ -13,14 +13,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+
       - run: python run.py setup
       - run: python run.py test
+
+      - name: Chuẩn bị dữ liệu
+        run: python run.py data
+
       - name: Kiểm tra dự án
-        # Chỉ repo mẫu (còn trường trống) được phép lỗi ở bước này; repo nhóm bị chặn như thường.
         continue-on-error: ${{ github.repository == 'fossbk-spec/bsds-project-template' }}
         run: python run.py check
+
   cross-platform:
-    # Chỉ chạy ở repo mẫu để không tốn phút Actions của repo nhóm.
     if: github.repository == 'fossbk-spec/bsds-project-template'
     strategy:
       fail-fast: false

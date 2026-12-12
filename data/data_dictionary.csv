@@ -1,1 +1,10 @@
 file,column,description,type,unit,valid_range
+data/processed/diabetes_cleaned.csv,gender,Giới tính,categorical,none,Female|Male|Other
+data/processed/diabetes_cleaned.csv,age,Tuổi,continuous,years,0.08-80
+data/processed/diabetes_cleaned.csv,hypertension,Tình trạng tăng huyết áp,binary,none,0|1
+data/processed/diabetes_cleaned.csv,heart_disease,Tình trạng bệnh tim,binary,none,0|1
+data/processed/diabetes_cleaned.csv,smoking_history,Tiền sử hút thuốc,categorical,none,No Info|never|former|current|not current|ever
+data/processed/diabetes_cleaned.csv,bmi,Chỉ số khối cơ thể,continuous,kg/m2,10.01-95.69
+data/processed/diabetes_cleaned.csv,HbA1c_level,Tỷ lệ hemoglobin glycated,continuous,%,3.5-9.0
+data/processed/diabetes_cleaned.csv,blood_glucose_level,Nồng độ glucose máu,integer,mg/dL,80-300
+data/processed/diabetes_cleaned.csv,diabetes,Nhãn phân loại đái tháo đường,binary,none,0|1

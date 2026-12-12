@@ -1,7 +1,6 @@
-datasets: []
-# Ví dụ một mục:
-# - file: data/processed/ten_tep.csv
-#   source: "nơi lấy"
-#   license: "CC BY 4.0"
-#   redistributable: false
-#   synthetic: false
+datasets:
+  - file: data/processed/diabetes_cleaned.csv
+    source: "https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset"
+    license: "CC0 - Public Domain (pending verification)"
+    redistributable: false
+    synthetic: false
