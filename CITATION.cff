@@ -1,7 +1,18 @@
 cff-version: 1.2.0
-message: "Nếu dùng lại mẫu này, vui lòng ghi công."
-title: "BSDS Student Project Template"
+message: "Nếu sử dụng lại mã nguồn hoặc kết quả nghiên cứu, vui lòng trích dẫn dự án và ghi công mẫu BSDS của fossbk-spec."
+title: "Đánh giá hồi quy Logistic trong phân loại đái tháo đường: ảnh hưởng của ngưỡng, trọng số lớp và thành phần tập kiểm tra"
 authors:
-  - name: "fossbk-spec"
-license: [MIT, CC-BY-4.0]
-repository-code: "https://github.com/fossbk-spec/bsds-project-template"
+  - family-names: "Trần"
+    given-names: "Hương Giang"
+    affiliation: "Đại học Bách khoa Hà Nội"
+  - family-names: "Vũ"
+    given-names: "Thị Mỹ"
+    affiliation: "Đại học Bách khoa Hà Nội"
+repository-code: "https://github.com/vumy29102006-alt/nhom15-du-doan-tieu-duong"
+keywords:
+  - Diabetes
+  - Logistic Regression
+  - Class Imbalance
+  - Decision Threshold
+  - Biomedical Statistics
+  - Data Science
